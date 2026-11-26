@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapterly — Your Reading Corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar"><a class="brand" href="#"><span>✦</span> chapterly</a><p class="side-label">YOUR SPACE</p>
+<nav class="navigation"><button class="nav-link active" data-view="discover">⌕　Discover</button><button class="nav-link" data-view="library">▤　My library</button><button class="nav-link" data-view="tbr">＋　Want to read</button><button class="nav-link" data-view="journal">✎　Reading journal</button><button class="nav-link" data-view="stats">◷　Statistics</button></nav>
+<div class="sidebar-note"><span>✧</span><p>“A reader lives a thousand lives before they die.”</p><small>— George R. R. Martin</small></div><div class="profile"><div class="avatar">R</div><div><strong>Reader</strong><small>Your personal space</small></div></div></aside>
+<main class="main-content"><header class="topbar"><div class="mobile-brand">✦ chapterly</div><div class="topbar-right"><span id="todayLabel"></span><button class="theme-toggle" id="themeToggle">☾</button></div></header>
+<section class="view active" id="discoverView"><div class="welcome-row"><div><p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h1>Find your next <em>favourite</em> book.</h1><p class="subheading">A little corner of the internet, made for your love of stories.</p></div><div class="welcome-art"><span>✧</span><div class="art-book">READ<br>MORE</div></div></div>
+<div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search books, authors, or keywords..."><button id="searchButton">Search</button></div>
+<div class="section-heading"><div><p class="eyebrow">THE BOOKSHELF</p><h2 id="discoverHeading">Explore books</h2></div><select id="genreFilter"><option value="">All topics</option><option value="fiction">Fiction</option><option value="fantasy">Fantasy</option><option value="romance">Romance</option><option value="mystery">Mystery</option><option value="science">Science</option><option value="history">History</option></select></div>
+<div class="book-grid" id="bookGrid"><div class="loading">Finding lovely books for you…</div></div><p class="api-note">Book information and covers are provided by Open Library. Available details vary by book.</p></section>
+<section class="view" id="libraryView"><p class="eyebrow">YOUR COLLECTION</p><h1>My <em>library</em></h1><p class="subheading">Every story you've decided to keep close.</p><div class="shelf-tabs"><button class="shelf-tab active" data-shelf="all">All books</button><button class="shelf-tab" data-shelf="reading">Currently reading</button><button class="shelf-tab" data-shelf="completed">Completed</button><button class="shelf-tab" data-shelf="hold">On hold</button></div><div class="book-grid" id="libraryGrid"></div></section>
+<section class="view" id="tbrView"><p class="eyebrow">THE STORIES AWAITING YOU</p><h1>Your <em>to-be-read</em> list</h1><p class="subheading">All the books you can't wait to get to.</p><div class="book-grid" id="tbrGrid"></div></section>
+<section class="view" id="journalView"><p class="eyebrow">A PLACE FOR YOUR THOUGHTS</p><h1>Reading <em>journal</em></h1><p class="subheading">Save little thoughts, favourite moments, and reading memories.</p><div class="journal-layout"><form id="journalForm" class="journal-form"><label for="journalBook">Book title</label><input id="journalBook" placeholder="Which book are you reading?" required><label for="journalEntry">Your entry</label><textarea id="journalEntry" rows="6" placeholder="A thought, a feeling, a line you want to remember…" required></textarea><button class="primary-button">Save journal entry</button></form><div id="journalEntries" class="journal-entries"></div></div></section>
+<section class="view" id="statsView"><p class="eyebrow">YOUR READING YEAR</p><h1>Little reading <em>milestones</em></h1><p class="subheading">A look at the stories you've collected so far.</p><div class="stats-grid"><article class="stat-card"><span>BOOKS SAVED</span><strong id="savedCount">0</strong><small>Across all your shelves</small></article><article class="stat-card"><span>COMPLETED</span><strong id="completedCount">0</strong><small>Stories you've finished</small></article><article class="stat-card"><span>TO BE READ</span><strong id="tbrCount">0</strong><small>Stories still waiting</small></article></div><div class="stats-message" id="statsMessage"></div></section>
+</main></div>
+<div class="modal-backdrop" id="bookModal" aria-hidden="true"><div class="book-modal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div><div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script></body></html>
